@@ -69,6 +69,28 @@ test('loads with every asset, no script errors, no broken images', async ({ page
   expect(g.broken, 'images that did not decode').toEqual([]);
   expect(g.three && g.data, 'three.js and the data loaded').toBe(true);
   expect(g.canvases).toBeGreaterThan(5);
+  const meta = await page.evaluate(() => ({
+    lang: document.documentElement.lang,
+    viewport: (document.querySelector('meta[name="viewport"]') || {}).content || '',
+    title: document.title,
+    description: (document.querySelector('meta[name="description"]') || {}).content || '',
+    canonical: (document.querySelector('link[rel="canonical"]') || {}).href || '',
+    ogUrl: (document.querySelector('meta[property="og:url"]') || {}).content || '',
+    ogTitle: (document.querySelector('meta[property="og:title"]') || {}).content || '',
+    twitter: (document.querySelector('meta[name="twitter:card"]') || {}).content || '',
+    icon: (document.querySelector('link[rel="icon"]') || {}).href || '',
+    missingAlt: [...document.images].filter(i => !i.hasAttribute('alt')).map(i => i.src)
+  }));
+  expect(meta.lang).toBe('en');
+  expect(meta.viewport).toContain('width=device-width');
+  expect(meta.title.length).toBeGreaterThan(0);
+  expect(meta.description.length).toBeGreaterThan(20);
+  expect(meta.canonical).toBe('https://phosphorus.space/');
+  expect(meta.ogUrl).toBe('https://phosphorus.space/');
+  expect(meta.ogTitle.length).toBeGreaterThan(0);
+  expect(meta.twitter).toBe('summary');
+  expect(meta.icon).toMatch(/\.svg(\?|$)/);
+  expect(meta.missingAlt, 'images without alt').toEqual([]);
 });
 
 test('nothing runs off the side of the screen', async ({ page }) => {

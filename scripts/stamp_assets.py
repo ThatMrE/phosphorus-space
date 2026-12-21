@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..'))
 INDEX = os.path.join(ROOT, 'index.html')
 
-ATTR = re.compile(r'(?P<attr>\b(?:src|href)=")(?P<path>assets/[^"?]+?\.(?:js|css))(?:\?v=[0-9a-f]+)?"')
+ATTR = re.compile(r'(?P<attr>\b(?:src|href)=")(?P<path>assets/[^"?]+?\.(?:js|css|svg))(?:\?v=[0-9a-f]+)?"')
 
 
 def digest(path):

@@ -13,12 +13,12 @@
     "url": "git+https://github.com/ThatMrE/phosphorus-space.git"
   },
   "keywords": [],
-  "author": "",
-  "license": "UNLICENSED",
+  "author": "Elliot Roth",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/ThatMrE/phosphorus-space/issues"
   },
-  "homepage": "https://github.com/ThatMrE/phosphorus-space#readme",
+  "homepage": "https://phosphorus.space",
   "devDependencies": {
     "@playwright/test": "^1.63.0"
   },

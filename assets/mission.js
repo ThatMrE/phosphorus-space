@@ -430,9 +430,14 @@
         [yb, yl].forEach(function (y) {
           ctx.beginPath(); ctx.moveTo(0, y + 0.5); ctx.lineTo(w, y + 0.5); ctx.stroke();
         });
-        ctx.fillStyle = 'rgba(95,208,196,0.95)';
+        var bandLabel = 'FLOAT BAND  50 – 54 km';
         ctx.font = '500 11px "IBM Plex Mono", monospace';
-        ctx.fillText('FLOAT BAND  50 – 54 km', 18, yb - 9);
+        ctx.textBaseline = 'alphabetic';
+        var bandW = ctx.measureText(bandLabel).width;
+        ctx.fillStyle = 'rgba(10,9,18,0.82)';
+        ctx.fillRect(12, yb - 24, bandW + 14, 18);
+        ctx.fillStyle = '#F2E8D0';
+        ctx.fillText(bandLabel, 18, yb - 10);
       }
 
       /* the airship, parked at 52 km — in three dimensions when WebGL is up */
@@ -827,7 +832,7 @@
       W = canvas.clientWidth; H = canvas.clientHeight;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     }
-    var COL = { line: 'rgba(242,232,208,0.16)', dim: 'rgba(242,232,208,0.35)', cream: '#F2E8D0', sulfur: '#E8B33A', ember: '#FF7A45', aqua: '#5FD0C4', void2: '#0F0D1A' };
+    var COL = { line: 'rgba(242,232,208,0.16)', dim: '#8B8373', cream: '#F2E8D0', sulfur: '#E8B33A', ember: '#FF7A45', aqua: '#5FD0C4', void2: '#0F0D1A' };
     function draw(p) {
       if (!W || !H) size();
       if (!W) return;
@@ -861,10 +866,9 @@
         var xa = X(P.y0), xb = X(Math.min(P.y1, on ? Math.max(year, P.y0 + 0.2) : P.y1));
         if (!on && !past) xb = X(P.y1);
         ctx.fillRect(xa, yy - laneH / 2, Math.max(2, xb - xa), laneH);
-        ctx.globalAlpha = on ? 1 : 0.5;
+        ctx.globalAlpha = 1;
         ctx.fillStyle = on ? COL.cream : COL.dim; ctx.textAlign = 'right';
         ctx.fillText(P.ph.tag, xa - 6, yy);
-        ctx.globalAlpha = 1;
       });
       /* windows: an arc from leaving Earth to arriving, above the axis */
       windows.forEach(function (Wn) {
