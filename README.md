@@ -14,6 +14,20 @@ plainly what could kill it.
 It is a response to Elliot Roth's
 [*We're Going the Wrong Way: Why Venus is a Better Planet than Mars*](https://thatmre.medium.com/we-re-going-the-wrong-way-ca8fb1a8691a).
 
+**Live:** [https://phosphorus.space](https://phosphorus.space)
+
+## Preview locally
+
+Nothing to compile, and no runtime dependencies. From this directory:
+
+```bash
+npm run serve
+```
+
+Then open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Opening `index.html` directly also works. `npm run stamp` (or `python3 scripts/stamp_assets.py`) hashes the asset URLs in `index.html` the way the Netlify deploy does.
+
+Browser tests are under [Tests](#tests). `npm test` needs Playwright's browsers installed once.
+
 > **Phosphorus** (Φωσφόρος, "light-bringer") is the Greek name for Venus as the
 > morning star. It is also element 15 — and, as the site notes, the one element a
 > human needs that is *not* freely available in the Venusian atmosphere.
@@ -279,3 +293,9 @@ every number, unit and date.
 
 **See also**
 - [3D Solar System — Venus](https://3dsolarsystem.online/viewer/#venus)
+
+---
+
+## License
+
+[MIT](LICENSE). Copyright 2026 Elliot Roth.

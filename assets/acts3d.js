@@ -1029,7 +1029,7 @@
       fx.lava.material.emissiveIntensity = 0.9 * lk;
       w.body.material.opacity = 1 - 0.75 * lk;
       var bk = kind === 'body' ? k : 0;
-      var pulse = 1 + 0.05 * bk * (0.5 + 0.5 * Math.sin(performance.now() / 380));
+      var pulse = (!REDUCED && bk) ? 1 + 0.05 * bk * (0.5 + 0.5 * Math.sin(performance.now() / 380)) : 1;
       w.body.scale.set(pulse, pulse, pulse);
     }
 
@@ -1265,6 +1265,8 @@
       if (!v.visible()) { last = now; return; }
       var raw = last ? (now - last) / 1000 : 0;
       last = now;
+      /* Hold ambient motion still, but snap the camera when the reader scrolls. */
+      if (REDUCED) { fn(0, raw > 0 ? 1 : 0); return; }
       fn(Math.min(0.05, raw), Math.min(1, raw));
     }
     requestAnimationFrame(loop);
@@ -1678,12 +1680,13 @@
       t += dt;
       icons.forEach(function (ic, i) {
         var want = i === active ? 1 : 0;
-        ic.s += (want - ic.s) * (1 - Math.exp(-dt * 6));
+        if (REDUCED) ic.s = want;
+        else ic.s += (want - ic.s) * (1 - Math.exp(-dt * 6));
         var s = Math.max(0.001, ease(clamp(ic.s, 0, 1)));
         ic.g.visible = ic.s > 0.01;
         ic.g.scale.setScalar(s);
-        ic.g.rotation.y = (1 - s) * 1.4;
-        if (ic.g.visible) ic.tick(dt, t);
+        ic.g.rotation.y = REDUCED ? 0 : (1 - s) * 1.4;
+        if (ic.g.visible && !REDUCED) ic.tick(dt, t);
       });
       v.render(scene);
     });

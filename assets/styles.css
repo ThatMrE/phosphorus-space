@@ -20,7 +20,8 @@
   --cream:       #F2E8D0;
   --cream-2:     #C9BFA8;
   --cream-dim:   #8B8373;
-  --cream-faint: #5A5648;
+  /* Lifted from #5A5648 (2.7:1 on --void) so small labels clear WCAG AA. */
+  --cream-faint: #8A8172;
 
   /* Warm axis: Venus, heat, acid, the band */
   --sulfur:      #E8B33A;
@@ -545,10 +546,14 @@ section { position: relative; }
   display: flex; align-items: center; gap: 0.5rem;
   transform: translateY(-50%);
   font-family: var(--f-mono); font-size: var(--step--2);
-  color: var(--cream-faint); white-space: nowrap;
+  color: var(--cream); white-space: nowrap;
+  /* The sky behind these ticks runs from black to sulfur. A void plate keeps the type at AA. */
+  background: rgba(10, 9, 18, 0.82);
+  padding: 0.12em 0.4em 0.12em 0.15em;
+  border-radius: 2px;
 }
 .descent__tick::before { content: ''; width: 10px; height: 1px; background: var(--line); }
-.descent__tick[data-major] { color: var(--cream-dim); }
+.descent__tick[data-major] { color: var(--cream); }
 .descent__marker {
   position: absolute; left: -5px;
   width: 12px; height: 12px;
@@ -676,6 +681,8 @@ footer.foot {
   .hero__glow { transform: none; }
   .scroll-cue i { animation: none; }
   .bar__seg, .costbar__fill, .compare__fill { transition: none; }
+  .risk__body, .risk__n, .cmp__n, .cmp__call, .cmp__lines line, .cmp__lines circle,
+  .walk .act__badge, .chase .act__badge, .descent__sky { transition: none; }
 }
 
 /* ---------- entry sequence -------------------------------- */
